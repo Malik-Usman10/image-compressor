@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor | Premium</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>COMPRESSOR</h1>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item active" onclick="window.switchSection('explorer')">
+                    <span>Explorer</span>
+                </li>
+                <li class="nav-item" onclick="window.switchSection('settings')">
+                    <span>Settings</span>
+                </li>
+                <li class="nav-item" onclick="window.switchSection('queue')">
+                    <span>Active Queue</span>
+                </li>
+                <li class="nav-item" onclick="window.switchSection('history')">
+                    <span>History</span>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <!-- Explorer Section -->
+        <section id="explorer" class="page-section active">
+            <div class="card">
+                <h2><span class="icon">🔍</span> Directory Explorer</h2>
+                <div class="input-group">
+                    <input type="text" id="pathInput" placeholder="/path/to/directory" value="/images">
+                    <button class="primary-button" onclick="validatePath()">Browse</button>
+                </div>
+                <div id="pathError" class="error"></div>
+            </div>
+
+            <div id="browserSection" style="display: none;">
+                <div class="card">
+                    <h2>Contents</h2>
+                    <div id="directoryList" class="directory-list"></div>
+                    <div id="selectedPath" class="selected-path"></div>
+                </div>
+            </div>
+
+            <div id="explorer-empty" class="empty-state">
+                <p>Welcome! Enter a path above to start browsing images.</p>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="page-section">
+            <div class="card">
+                <h2>Compression Configuration</h2>
+                <div class="config-grid">
+                    <div class="config-group">
+                        <label for="qualitySlider">Quality Level: <span id="qualityValue"
+                                style="color: var(--accent-vibrant)">90</span></label>
+                        <input type="range" id="qualitySlider" min="1" max="100" value="90"
+                            oninput="updateQuality(this.value)">
+                    </div>
+                    <div class="config-group">
+                        <label for="suffixInput">Output Suffix</label>
+                        <input type="text" id="suffixInput" value="_compressed">
+                        <span class="help-text">Suffix added to default output folder name</span>
+                    </div>
+                </div>
+                <div class="config-group" style="margin-top: 1.5rem;">
+                    <label for="outputDirInput">Custom Output Directory (Optional)</label>
+                    <input type="text" id="outputDirInput" placeholder="e.g., /home/user/exports">
+                    <span class="help-text">Leave blank to use default sibling folder (or fallback to
+                        data/output)</span>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <button id="startBtn" onclick="startJob()" class="primary-button"
+                        style="width: 100%; display: none;">
+                        Launch Compression Engine
+                    </button>
+                    <p id="start-hint" class="info-text"
+                        style="text-align: center; color: var(--text-secondary); margin-top: 1rem;">
+                        Select a directory in the Explorer tab first.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Queue Section -->
+        <section id="queue" class="page-section">
+            <div class="card">
+                <h2>Active Processing Queue</h2>
+                <div id="jobsList" class="jobs-list">
+                    <div class="empty-state">
+                        <p>No active jobs in the queue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Job Detail -->
+            <div id="progressSection" style="display: none;">
+                <div class="card">
+                    <h2>Live Progress</h2>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span id="progressText">0 / 0 (0%)</span>
+                            <span id="progressRate"></span>
+                        </div>
+                        <div id="currentFile" class="current-file"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="page-section">
+            <div class="card">
+                <h2>Completed Directories</h2>
+                <p class="help-text" style="margin-bottom: 1.5rem;">These folders are fully optimized and can be safely
+                    managed.</p>
+                <div id="completedList" class="completed-list">
+                    <div class="empty-state">
+                        <p>No completed directories yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

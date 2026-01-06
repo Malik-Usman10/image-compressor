@@ -1,0 +1,17 @@
+---
+services:
+  image-compressor:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/home/compressor/app
+      - ./data:/home/compressor/app/data
+      - /home/mrbhola/gitHub/imageCompresser/images:/images
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      - DATABASE_PATH=/home/compressor/app/data/compressor.db
+      - LOG_FILE=/home/compressor/app/data/app.log
+      - WORKER_THREADS=4
+    restart: unless-stopped
